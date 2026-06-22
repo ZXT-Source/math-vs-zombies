@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math vs Zombies | IB HL</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="light-theme">
+
+    <!-- MAIN MENU -->
+    <div id="main-menu" class="screen">
+        <div class="panel">
+            <h1 class="title">MATH <span class="vs">VS</span> ZOMBIES</h1>
+            <p class="subtitle">TACTICAL MATHEMATICAL OPERATIONS</p>
+            <div class="menu-stack">
+                <button id="play-btn" class="btn primary">START MISSION</button>
+                <button id="custom-btn" class="btn">OPERATOR SKINS</button>
+                <button id="achieve-btn" class="btn">RECORD ROOM</button>
+                <button id="settings-btn" class="btn">SYSTEM CONFIG</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAUSE SCREEN -->
+    <div id="pause-screen" class="screen hidden">
+        <div class="panel">
+            <h1 class="title">PAUSED</h1>
+            <p class="subtitle">OPERATIONS SUSPENDED</p>
+            <div class="menu-stack">
+                <button id="resume-btn" class="btn primary">RESUME (ESC)</button>
+                <button id="quit-btn" class="btn">QUIT TO MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+        <div id="hearts-container">
+            <span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span>
+        </div>
+        <div id="door-indicator">DOOR 01 / 10</div>
+        <div id="game-timer">00:00</div>
+    </div>
+
+    <!-- MODALS -->
+    <div id="math-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="gate-label">GATE 01</span>
+                <div class="timer-track"><div id="timer-fill"></div></div>
+            </div>
+            <h2 id="question-text">Calculating...</h2>
+            <div id="options-grid"></div>
+            <div id="explanation-box" class="hidden">
+                <div class="exp-tag">IB MATHEMATICAL PROOF</div>
+                <p id="explanation-text"></p>
+                <button id="next-door-btn" class="btn primary">DISENGAGE LOCKS</button>
+            </div>
+            <p id="feedback" class="feedback-text"></p>
+        </div>
+    </div>
+
+    <div id="password-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>FINAL SECURITY SEAL</h2>
+            <p>Input the solution from Gate 09 to authorize exit.</p>
+            <input type="text" id="pass-input" placeholder="CODE">
+            <button id="pass-submit" class="btn primary">AUTHORIZE</button>
+            <p id="pass-feedback" class="feedback-text"></p>
+        </div>
+    </div>
+
+    <!-- SUB-SCREENS -->
+    <div id="custom-screen" class="screen hidden">
+        <div class="panel wide">
+            <h2>OPERATOR SKINS</h2>
+            <div id="skin-list" class="grid-list"></div>
+            <button class="btn-back btn">RETURN</button>
+        </div>
+    </div>
+
+    <div id="achieve-screen" class="screen hidden">
+        <div class="panel wide">
+            <h2>ACHIEVEMENTS</h2>
+            <div id="achievements-list" class="grid-list"></div>
+            <button class="btn-back btn">RETURN</button>
+        </div>
+    </div>
+
+    <div id="settings-screen" class="screen hidden">
+        <div class="panel">
+            <h2>SYSTEM CONFIG</h2>
+            <div class="setting-row">
+                <label>BRIGHTNESS</label>
+                <input type="range" id="bright-range" min="0.2" max="2.5" step="0.1" value="1.0">
+            </div>
+            <div class="setting-row">
+                <label>DARK MODE</label>
+                <input type="checkbox" id="dark-mode-toggle">
+            </div>
+            <button class="btn-back btn">APPLY CHANGES</button>
+        </div>
+    </div>
+
+    <!-- END SCREEN -->
+    <div id="end-screen" class="screen hidden">
+        <div class="panel">
+            <h1 id="end-title">MISSION OVER</h1>
+            <div class="stats-grid">
+                <div class="stat-card"><span>TIME</span><b id="stat-time">0:00</b></div>
+                <div class="stat-card"><span>SOLVED</span><b id="stat-correct">0</b></div>
+                <div class="stat-card"><span>HITS</span><b id="stat-hits">0</b></div>
+                <div class="stat-card"><span>ACCURACY</span><b id="stat-acc">0%</b></div>
+            </div>
+            <button id="retry-btn" class="btn primary">RESTART</button>
+            <button class="btn-back btn">MAIN MENU</button>
+        </div>
+    </div>
+
+    <div id="viewport" class="hidden">
+        <canvas id="game-canvas"></canvas>
+        <div id="damage-vignette"></div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
